@@ -1,0 +1,55 @@
+======================================================================
+Exercício 1: trapézio composto, n = 30
+  n =  30  h = 0.166667  T = 14.84940844  erro T - I = 0.26607510  erro relativo = 1.8245%
+  n =  60  h = 0.083333  T = 14.64987622  erro T - I = 0.06654289  erro relativo = 0.4563%
+  exato = 175/12 = 14.58333333
+  f'' em [-2, 3]: min = -2.7500, max = 88.0000
+  cota (b-a)/12 h^2 max|f''| = 1.018519
+  f''(xi) que fecha a fórmula do erro: 22.9889
+  f'' < 0 só entre x = 0.271 e x = 1.229
+======================================================================
+Exercício 2: f(x) = exp(-x^2) em [0, 1], trapézio com h = 0,25
+  x = 0.00  f(x) = 1.000000
+  x = 0.25  f(x) = 0.939413
+  x = 0.50  f(x) = 0.778801
+  x = 0.75  f(x) = 0.569783
+  x = 1.00  f(x) = 0.367879
+  T(h = 0,25) = 0.7429841
+  referência (sqrt(pi)/2 erf(1)) = 0.7468241
+  erro T - I = -0.0038400  (0.514%)
+  cota (b-a)/12 h^2 max|f''| = 0.01042  (max|f''| = 2, em x = 0)
+  Simpson simples do exemplo 9.2.4 do slide: 0.7471804  erro = 0.0003563
+======================================================================
+Exercício 3: Simpson em [1, 2] de 2x^5 + 5x^3 - 3x + 1
+  n = 2  h = 0.5000  S = 36.3750000  erro S - I = 0.1250000
+  n = 4  h = 0.2500  S = 36.2578125  erro S - I = 0.0078125
+  n = 8  h = 0.1250  S = 36.2504883  erro S - I = 0.0004883
+  f(1) = 5.0000  f(1,5) = 28.5625  f(2) = 99.0000
+  exato = 145/4 = 36.25
+  eta que fecha a fórmula do erro: 1.5000
+======================================================================
+Exercício 4: integral de 1/(4 + sen 20x) em [0, pi], Simpson
+  exato = pi/sqrt(15) = 0.81115574
+  conferência com Simpson n = 2000: 0.8111557352  (diferença 1.1e-16)
+  n =  10  S = 0.78539816  erro = -2.58e-02  pontos por período = 1
+  n =  20  S = 0.78539816  erro = -2.58e-02  pontos por período = 2
+  n =  30  S = 0.81114892  erro = -6.81e-06  pontos por período = 3
+  n =  40  S = 0.82030475  erro = +9.15e-03  pontos por período = 4
+  n =  60  S = 0.81114892  erro = -6.81e-06  pontos por período = 6
+  n =  80  S = 0.81101509  erro = -1.41e-04  pontos por período = 8
+  n = 120  S = 0.81115801  erro = +2.27e-06  pontos por período = 12
+  valores distintos de f nos nós, n = 30: [0.205507, 0.25, 0.319084]
+======================================================================
+Exercício 5: distância do corredor (Simpson, h = 0,5 s)
+  Simpson: d = 34.0017 m
+  trapézio (comparação): d = 33.8575 m  diferença = 0.1442 m
+  velocidade média = 8.5004 m/s
+======================================================================
+Exercício 6: temperatura média do rio entre 9h e 16h (h = 1 h)
+  teste da regra 3/8 com x^3 em [0, 3]: 20.25 (exato 20.25)
+  1/3 em [9,13] + 3/8 em [13,16]   integral = 575.4833  T_med = 82.2119 F  = 27.896 C
+  3/8 em [9,12] + 1/3 em [12,16]   integral = 575.7958  T_med = 82.2565 F  = 27.920 C
+  trapézio (comparação)            integral = 575.9500  T_med = 82.2786 F  = 27.933 C
+  partes: Simpson 1/3 [9,13] = 325.1333, 3/8 [13,16] = 250.3500
+  partes: 3/8 [9,12] = 240.2625, Simpson 1/3 [12,16] = 335.5333
+  média aritmética das 8 leituras = 81.6125 F

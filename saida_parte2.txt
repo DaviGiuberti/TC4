@@ -1,0 +1,53 @@
+======================================================================
+Questão 1: Recurso, versão A, Euler h = 0,5 x RK4 h = 1
+  Euler, h = 0,5 (8 passos, 8 avaliações de f)
+    sai de t = 4.0  Ta = 24.0  T = 27.400  f = -0.666  ->  T(3.5) = 27.733
+    sai de t = 3.5  Ta = 23.9  T = 27.733  f = -0.751  ->  T(3.0) = 28.109
+    sai de t = 3.0  Ta = 23.6  T = 28.109  f = -0.884  ->  T(2.5) = 28.551
+    sai de t = 2.5  Ta = 23.3  T = 28.551  f = -1.029  ->  T(2.0) = 29.065
+    sai de t = 2.0  Ta = 22.8  T = 29.065  f = -1.228  ->  T(1.5) = 29.679
+    sai de t = 1.5  Ta = 22.1  T = 29.679  f = -1.486  ->  T(1.0) = 30.422
+    sai de t = 1.0  Ta = 21.2  T = 30.422  f = -1.808  ->  T(0.5) = 31.326
+    sai de t = 0.5  Ta = 19.8  T = 31.326  f = -2.259  ->  T(0.0) = 32.455
+  RK4, h = 1 (4 passos, 16 avaliações de f)
+    de t = 4 para 3: k1 = -0.6664 k2 = -0.7513 k3 = -0.7596 k4 = -0.8937  T = 28.1637
+    de t = 3 para 2: k1 = -0.8945 k2 = -1.0409 k3 = -1.0553 k4 = -1.2581  T = 29.2212
+    de t = 2 para 1: k1 = -1.2585 k2 = -1.5191 k3 = -1.5446 k4 = -1.8749  T = 30.7646
+    de t = 1 para 0: k1 = -1.8747 k2 = -2.3328 k3 = -2.3777 k4 = -2.9679  T = 33.1419
+  Euler h = 0,5  T(0) = 32.455  tm = -1.3948 h  morte às 22h36  -> sem álibi: Múmia
+  RK4 h = 1      T(0) = 33.142  tm = -1.1580 h  morte às 22h51  -> sem álibi: Múmia
+  diferença: 14.2 min
+  As três versões (conferência):
+    versão A: Euler 32.455 -> 22h36 (Múmia);  RK4 33.142 -> 22h51 (Múmia)
+    versão B: Euler 35.203 -> 23h25 (Lobisomem);  RK4 35.841 -> 23h38 (Lobisomem)
+    versão C: Euler 29.696 -> 21h47 (Vampiro);  RK4 RK4 com h = 1 não cabe em L = 3,5 h com a tabela de 30 min
+======================================================================
+Questão 2: caso de 30/10 (rampa Ta = Ti + 3t), versão A, solução exata
+  T(t) = Ti + b t - b/k + C e^(-kt), C = 27.82915
+  exato: T(0) = 30.52303  morte às 21h52  (tm = -2.12689 h)
+       h passos  T(0) Euler     erro  razão   hora erro (min)
+   1.000      4      28.692   1.8313      -  21h04     -48.40
+   0.500      8      29.537   0.9861  1.857  21h27     -25.11
+   0.250     16      30.010   0.5129  1.923  21h40     -12.80
+   0.125     32      30.261   0.2617  1.960  21h46      -6.47
+  ponto médio (ordem 2), erros e razões:
+    h = 1.000  erro = 1.205e-01  razão = nan
+    h = 0.500  erro = 3.244e-02  razão = 3.714
+    h = 0.250  erro = 8.415e-03  razão = 3.855
+    h = 0.125  erro = 2.143e-03  razão = 3.927
+  RK4, erros e razões:
+    h = 1.000  erro = 2.280e-04  razão = nan
+    h = 0.500  erro = 1.546e-05  razão = 14.749
+    h = 0.250  erro = 1.006e-06  razão = 15.361
+    h = 0.125  erro = 6.419e-08  razão = 15.677
+======================================================================
+Questão 3: passos de Euler para errar a hora da morte em menos de 1 min
+  menor número de passos: n = 209 (h = 0.01914 h = 1.15 min), erro = 0.999 min
+    n = 208: T(0) = 30.4820  erro na hora = 1.0035 min
+    n = 209: T(0) = 30.4822  erro na hora = 0.9987 min
+  estimativa por erro = c h: c = 51.73 min/h -> h < 0.0193 h, n > 207 passos
+  RK4 h = 1: 4 passos, 16 avaliações de f, erro em T(0) = 2.28e-04, erro na hora = 0.33 s
+  custo: Euler 209 avaliações x RK4 16 avaliações -> 13.1 vezes
+======================================================================
+Questão 4: ponto médio, c = 1/2, b1 = 0, b2 = 1
+  b1 + b2 = 1.0   b2 c = 0.5

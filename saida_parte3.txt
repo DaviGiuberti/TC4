@@ -1,0 +1,142 @@
+151 semanas com IMO; 21 amostras geneticas
+semanas sem coleta: [56, 59, 62, 84, 93]
+======================================================================
+Questao 1
+  semanas usadas: 66 (de 1 a 69)
+  X^T X =
+ [[66.      4.6836 10.4019]
+ [ 4.6836 31.064   1.7834]
+ [10.4019  1.7834 34.936 ]]
+  X^T y = [3399.8     909.3941 1411.6395]
+  numero de condicao de X^T X: 2.301
+  Gauss: a0 = 45.988923  a1 = 20.868473  a2 = 25.648405
+  lstsq: a0 = 45.988923  a1 = 20.868473  a2 = 25.648405
+  maior diferenca Gauss x lstsq: 2.84e-14
+  S = 3261.1926   (desvio padrao dos residuos = 7.195)
+  maior residuo: +34.265 na semana 14
+  A = 33.065599   atan2(a2, a1) = 0.887796 rad   t_pico = 7.3474
+  maximo a0 + A = 79.0545, minimo a0 - A = 12.9233 (semana 33.35)
+  conferencia da forma com amplitude e fase: 1.7e-13
+  dia do ano aproximado do pico: 48.4
+  picos de s^ nas semanas 7.35, 59.35, 111.35
+======================================================================
+Questao 2
+  semanas usadas: 85 (de 70 a 156); menor s^ nelas = 12.952
+  b0 = 0.042545   b1 = -0.020880   (lstsq: diferenca 8.5e-16)
+  lambda = 0.020880 por semana   meia-vida = 33.1975 semanas
+  e^b0 = 1.0435   soma dos quadrados em z = 1.1678
+  reducao por semana: fator e^-lambda = 0.9793 (2.07% a menos por semana)
+    semana 70: IMO = 46.0  s^ = 55.24  z = -0.1831
+    semana 71: IMO = 47.3  s^ = 51.35  z = -0.0821
+    semana 72: IMO = 53.2  s^ = 47.38  z = +0.1159
+    semana 73: IMO = 39.8  s^ = 43.38  z = -0.0862
+  media de z nas semanas 70 a 75: -0.0887
+  y^(t0) = 57.6435,  g(t0) = 52.6435, g'(t0) = -5.2060
+  conferencia de g' por diferenca centrada: maior diferenca relativa = 3.6e-08
+  trocas de sinal de g em semanas inteiras e refinamento por Newton:
+    [132, 133]  g = +0.6012 / -0.1327  x0 = 132.5  raiz = 132.8039154786  iteracoes = 4  |g(raiz)| = 6.2e-15  desce (fica abaixo de L)
+    [143, 144]  g = -0.3774 / +0.1285  x0 = 143.5  raiz = 143.7560618958  iteracoes = 4  |g(raiz)| = 2.7e-15  sobe (volta acima de L)
+    [176, 177]  g = +0.4057 / -0.1521  x0 = 176.5  raiz = 176.7232297722  iteracoes = 4  |g(raiz)| = 7.1e-15  desce (fica abaixo de L)
+  numero de raizes: 3
+  primeira vez abaixo de L: t = 132.8039
+  abaixo para sempre a partir de t = 176.7232
+  depois da ultima raiz: max de g em [177, 400] = -0.0000
+    t = 132.80: semana do ano = 28.80, s^ = 17.782, e^(b0+b1(t-t0)) = 0.28118
+    t = 143.76: semana do ano = 39.76, s^ = 22.351, e^(b0+b1(t-t0)) = 0.22370
+    t = 176.72: semana do ano = 20.72, s^ = 44.488, e^(b0+b1(t-t0)) = 0.11239
+  maximos locais de y^: t = 107.95 (y^ = 36.051), t = 159.95 (y^ = 12.173), t = 211.95 (y^ = 4.110), t = 263.95 (y^ = 1.388), t = 315.95 (y^ = 0.469), t = 367.95 (y^ = 0.158)
+  minimos locais de y^: t = 85.91 (y^ = 9.731), t = 137.91 (y^ = 3.286), t = 189.91 (y^ = 1.109), t = 241.91 (y^ = 0.375), t = 293.91 (y^ = 0.126), t = 345.91 (y^ = 0.043), t = 397.91 (y^ = 0.014)
+  t_env = t0 + (b0 + ln((a0 + A)/L))/lambda = 204.2582
+  ultima raiz 176.7232 < t_env 204.2582: True
+  folga t_env - ultima raiz = 27.53 semanas
+  Newton a partir de x0 = t0 = 70, sem tabela:
+    k = 0: x =      70.000000  g(x) = +5.264349e+01  g'(x) = -5.205964e+00
+    k = 1: x =      80.112150  g(x) = +1.132378e+01  g'(x) = -2.336513e+00
+    k = 2: x =      84.958592  g(x) = +4.895402e+00  g'(x) = -3.498936e-01
+    k = 3: x =      98.949707  g(x) = +2.258976e+01  g'(x) = +1.695724e+00
+    k = 4: x =      85.628106  g(x) = +4.744873e+00  g'(x) = -1.014713e-01
+    k = 5: x =     132.388843  g(x) = +2.989207e-01  g'(x) = -7.496830e-01
+    k = 6: x =     132.787573  g(x) = +1.130556e-02  g'(x) = -6.929501e-01
+    k = 7: x =     132.803888  g(x) = +1.895858e-05  g'(x) = -6.906260e-01
+    k = 8: x =     132.803915  g(x) = +5.367884e-11  g'(x) = -6.906221e-01
+    ... parou em 9 iteracoes, x = 132.803915, g = -6.22e-15
+    convergiu para a raiz 132.8039
+    minimo local de y^ perto de x4: t = 85.91, y^ = 9.731 (> L, g nao troca de sinal ali)
+    passo de x4 para x5: 46.76 semanas
+    distancia ate a raiz nas ultimas iteracoes: |x5 - r| = 4.15e-01, |x6 - r| = 1.63e-02, |x7 - r| = 2.75e-05, |x8 - r| = 7.77e-11
+  Newton com outros chutes perto de t0 (so para comparar):
+    x0 = 66: 176.7232 em 9 iteracoes; maior |passo| = 80.8
+    x0 = 68: 132.8039 em 17 iteracoes; maior |passo| = 35.0
+    x0 = 69: nao convergiu (x = -218.9) em 60 iteracoes; maior |passo| = 169.9
+    x0 = 70: 132.8039 em 9 iteracoes; maior |passo| = 46.8
+    x0 = 71: nao convergiu (x = -592) em 60 iteracoes; maior |passo| = 1003.9
+    x0 = 72: nao convergiu (x = -176.9) em 60 iteracoes; maior |passo| = 297.5
+    x0 = 74: nao convergiu (x = -115.6) em 60 iteracoes; maior |passo| = 110.5
+    x0 = 76: 176.7232 em 39 iteracoes; maior |passo| = 354.3
+    x0 = 78: 143.7561 em 17 iteracoes; maior |passo| = 54.8
+    x0 = 80: 132.8039 em 11 iteracoes; maior |passo| = 56.4
+======================================================================
+Questao 3
+   sem    n    k     k/n       p^    logit
+    74  200    3  0.0150  0.01741  -4.0330
+    78  200   22  0.1100  0.11194  -2.0711
+    82  200   19  0.0950  0.09701  -2.2308
+    86  200   36  0.1800  0.18159  -1.5056
+    90  200   50  0.2500  0.25124  -1.0920
+    94  200   64  0.3200  0.32090  -0.7497
+    98  200   94  0.4700  0.47015  -0.1195
+   102  200  125  0.6250  0.62438   0.5082
+   106  200  131  0.6550  0.65423   0.6377
+   110  200  164  0.8200  0.81841   1.5056
+   114  200  168  0.8400  0.83831   1.6457
+   118  200  181  0.9050  0.90299   2.2308
+   122  200  189  0.9450  0.94279   2.8020
+   126  200  189  0.9450  0.94279   2.8020
+   130  200  194  0.9700  0.96766   3.3986
+   134  200  199  0.9950  0.99254   4.8903
+   138  200  198  0.9900  0.98756   4.3745
+   142  200  196  0.9800  0.97761   3.7766
+   146  200  200  1.0000  0.99751   5.9940
+   150  200  200  1.0000  0.99751   5.9940
+   154  200  200  1.0000  0.99751   5.9940
+  amostras com k = n: 3; com k = 0: 0
+  c0 = -11.767355  c1 = 0.117739  (lstsq: diferenca 1.4e-14)
+  r = 0.117739 por semana   t50 = 99.9445   t95 = 124.9528
+  t95 - t50 = ln(19)/r = 25.0082   (de 5% a 95%: 2 ln(19)/r = 50.02 semanas)
+  soma dos quadrados dos residuos no logit = 4.2378
+  residuos no logit: [-0.978  0.513 -0.118  0.136  0.079 -0.05   0.109  0.266 -0.075  0.322
+ -0.009  0.105  0.205 -0.266 -0.14   0.881 -0.106 -1.175  0.571  0.1
+ -0.37 ]
+  logistica nas semanas: 74 -> 0.0450, 102 -> 0.5602, 130 -> 0.9718, 154 -> 0.9983
+  comparacao: t95 = 124.95 x ultima raiz da Q2 = 176.72 (diferenca 51.77 semanas)
+  sem as amostras com k = n: r = 0.116592, t50 = 100.0089, t95 = 125.2632
+======================================================================
+Questao 4
+  L = 4: 5 raizes: 134.5747, 141.5377, 178.6189, 209.0219, 214.9185  | primeira = 134.57  para sempre = 214.92  t_env = 214.95
+  L = 5: 3 raizes: 132.8039, 143.7561, 176.7232  | primeira = 132.80  para sempre = 176.72  t_env = 204.26
+  L = 6: 3 raizes: 131.5242, 145.5384, 174.9700  | primeira = 131.52  para sempre = 174.97  t_env = 195.53
+  ln(6/5)/lambda = 8.73 semanas; ln(5/4)/lambda = 10.69 semanas
+  t95 = 124.95  x  para sempre (L = 5) = 176.72
+  y^ na semana t95: 14.434
+  ultima semana com dados: 156
+  semanas com IMO medido < 5: 133 a 143 (11 semanas)
+  pico de y^ em t = 211.95 vale 4.110; ele chega a L = 5 se lambda = 0.01950 (6.6% menor)
+  lambda so com as semanas 70-113: 0.02033  (b0 = +0.0245)
+  lambda so com as semanas 114-156: 0.02315  (b0 = +0.1958)
+  desvio padrao dos residuos em z: 0.1186
+======================================================================
+Bonus: Euler em p' = r p (1 - p), de t0 ate t0 + 28
+  p(t0) = 0.028592   exato p(t0 + 28) = 0.443012
+  h = 4:  7 passos  p = 0.331508  erro = -0.111503
+  h = 2: 14 passos  p = 0.382960  erro = -0.060052
+  h = 1: 28 passos  p = 0.412054  erro = -0.030958
+  razoes: e(4)/e(2) = 1.857,  e(2)/e(1) = 1.940
+  ordem observada: log2 das razoes = 0.893, 0.956
+======================================================================
+Quadro-resumo (4 algarismos significativos; semanas com 2 casas)
+  Q1: a0 = 45.99, a1 = 20.87, a2 = 25.65, S = 3261 | A = 33.07, t_pico = 7.35
+  Q2: b0 = 0.04254, lambda = 0.02088, meia-vida = 33.2 | raizes = 132.80, 143.76, 176.72; primeira = 132.80; para sempre = 176.72; t_env = 204.26
+  Q3: r = 0.1177, t50 = 99.94 | t95 = 124.95
+  Q4: para sempre L = 4: 214.92; L = 6: 174.97
+  Bonus: erros h = 4: -0.1115, h = 2: -0.06005, h = 1: -0.03096
+figuras salvas em D:\DAVI\Unifesp\CN\TC4\figuras
